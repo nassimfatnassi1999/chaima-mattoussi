@@ -47,22 +47,12 @@ test("experience and case study disclosures expand", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Sa contribution" }).first()).toBeVisible();
 });
 
-test("contact form validates then composes an email", async ({ page }) => {
+test("contact section shows email and phone, without a form", async ({ page }) => {
   await page.goto("/#contact");
-  await page.getByRole("button", { name: "Écrire l'e-mail" }).click();
-  await expect(page.getByText(/Indiquez votre nom/)).toBeVisible();
-  // Capture the mailto: the browser would hand to the mail app.
-  await page.evaluate(() => {
-    const w = window as unknown as { __mailto: string; open: (u: string) => null };
-    w.open = (u: string) => ((w.__mailto = u), null);
-  });
-  await page.getByLabel("Votre nom").fill("Recruteuse Test");
-  await page.getByLabel("Votre message").fill("Bonjour Chaima");
-  await page.getByRole("button", { name: "Écrire l'e-mail" }).click();
-  await expect(page.getByText(/Indiquez votre nom/)).toHaveCount(0);
-  const mailto = await page.evaluate(() => (window as unknown as { __mailto: string }).__mailto);
-  expect(mailto).toContain("mailto:Matoussi-chaima@hotmail.com");
-  expect(decodeURIComponent(mailto)).toContain("Bonjour Chaima");
+  const contact = page.locator("#contact");
+  await expect(contact.getByRole("link", { name: /Matoussi-chaima@hotmail.com/ })).toHaveAttribute("href", "mailto:Matoussi-chaima@hotmail.com");
+  await expect(contact.getByRole("link", { name: /\+216 54 805 157/ })).toHaveAttribute("href", "tel:+21654805157");
+  await expect(contact.locator("form")).toHaveCount(0);
 });
 
 test("CV download link points to the PDF", async ({ request }) => {

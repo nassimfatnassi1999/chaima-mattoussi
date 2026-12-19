@@ -4,7 +4,7 @@ import Image from "next/image";
 import { ArrowUp, BriefcaseBusiness, Download, GraduationCap, Languages, Mail, MapPin, Phone } from "lucide-react";
 import { dict, profile, type Lang } from "@/lib/content";
 import { DiagramDefs, HybridDiagram, MicroservicesDiagram } from "./Diagrams";
-import { ContactForm, Disclosure, MobileMenu, MotionProvider, Pipeline, ThemeToggle } from "./interactive";
+import { Disclosure, MobileMenu, MotionProvider, Pipeline, ThemeToggle } from "./interactive";
 import { Chip } from "./TechIcon";
 
 // Drop a photo at public/portrait.jpg and it appears in the hero; nothing is shown otherwise.
@@ -347,8 +347,6 @@ export default function Portfolio({ lang }: { lang: Lang }) {
           <div className="grid gap-10 md:grid-cols-12">
             <ul className="space-y-1 md:col-span-5">
               {[
-                { icon: <Mail aria-hidden className="size-5" />, label: d.contact.labels.email, value: profile.email, href: `mailto:${profile.email}` },
-                { icon: <Phone aria-hidden className="size-5" />, label: d.contact.labels.phone, value: profile.phone, href: profile.phoneHref },
                 { icon: <LinkedInIcon className="size-5" />, label: d.contact.labels.linkedin, value: profile.linkedinHandle, href: profile.linkedin, external: true },
                 { icon: <MapPin aria-hidden className="size-5" />, label: d.contact.labels.location, value: d.contact.location },
               ].map((c) => {
@@ -381,7 +379,22 @@ export default function Portfolio({ lang }: { lang: Lang }) {
               </li>
             </ul>
             <div className="rounded-[18px] border border-line bg-surface p-6 sm:p-8 md:col-span-7">
-              <ContactForm email={profile.email} t={d.contact.form} />
+              <ul className="grid gap-4">
+                {[
+                  { icon: <Mail aria-hidden className="size-6" />, label: d.contact.labels.email, value: profile.email, href: `mailto:${profile.email}` },
+                  { icon: <Phone aria-hidden className="size-6" />, label: d.contact.labels.phone, value: profile.phone, href: profile.phoneHref },
+                ].map((c) => (
+                  <li key={c.label}>
+                    <a href={c.href} className="flex items-center gap-4 rounded-[14px] border border-line bg-page p-4 transition-colors hover:border-ink/40 sm:p-5">
+                      <span className="grid size-12 shrink-0 place-items-center rounded-full border border-line text-glass">{c.icon}</span>
+                      <span className="min-w-0">
+                        <span className="block text-sm text-muted">{c.label}</span>
+                        <span className="block break-words text-base font-semibold sm:text-lg">{c.value}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </Section>
