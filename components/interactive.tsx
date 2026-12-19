@@ -1,8 +1,8 @@
 "use client";
 
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-motion";
-import { ChevronDown, Menu, Moon, Send, Sun, X } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import { ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
+import { useEffect, useId, useState } from "react";
 
 export function MotionProvider({ children }: { children: React.ReactNode }) {
   return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
@@ -170,61 +170,5 @@ export function Disclosure({
         )}
       </AnimatePresence>
     </div>
-  );
-}
-
-export function ContactForm({
-  email,
-  t,
-}: {
-  email: string;
-  t: { name: string; company: string; message: string; submit: string; note: string; subject: string; required: string };
-}) {
-  const [error, setError] = useState(false);
-  const form = useRef<HTMLFormElement>(null);
-  const field =
-    "mt-1.5 block w-full rounded-[10px] border border-line bg-page px-3.5 py-2.5 text-base text-ink placeholder:text-muted/70 focus:border-signal focus:outline-none focus:ring-2 focus:ring-signal/30";
-
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const data = new FormData(form.current!);
-    const name = String(data.get("name") ?? "").trim();
-    const company = String(data.get("company") ?? "").trim();
-    const message = String(data.get("message") ?? "").trim();
-    if (!name || !message) return setError(true);
-    setError(false);
-    const body = `${message}\n\n— ${name}${company ? `, ${company}` : ""}`;
-    window.open(`mailto:${email}?subject=${encodeURIComponent(t.subject)}&body=${encodeURIComponent(body)}`, "_self");
-  };
-
-  return (
-    <form ref={form} onSubmit={submit} noValidate className="space-y-4">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <label className="block text-sm font-medium">
-          {t.name}
-          <input name="name" required autoComplete="name" className={field} />
-        </label>
-        <label className="block text-sm font-medium">
-          {t.company}
-          <input name="company" autoComplete="organization" className={field} />
-        </label>
-      </div>
-      <label className="block text-sm font-medium">
-        {t.message}
-        <textarea name="message" required rows={5} className={`${field} resize-y`} />
-      </label>
-      {error && (
-        <p role="alert" className="text-sm font-medium text-signal">
-          {t.required}
-        </p>
-      )}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <button type="submit" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 font-semibold text-page transition-opacity hover:opacity-90">
-          <Send aria-hidden className="size-4" />
-          {t.submit}
-        </button>
-        <p className="text-sm text-muted">{t.note}</p>
-      </div>
-    </form>
   );
 }

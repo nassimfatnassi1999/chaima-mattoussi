@@ -307,18 +307,9 @@ const fr = {
   },
   contact: {
     title: "Travaillons ensemble",
-    intro: "Un poste cloud, DevOps ou sécurité à pourvoir ? Écrivez-moi, ou téléchargez mon CV.",
+    intro: "Un poste cloud, DevOps ou sécurité à pourvoir ? Contactez-moi par e-mail ou par téléphone, ou téléchargez mon CV.",
     labels: { email: "E-mail", phone: "Téléphone", linkedin: "LinkedIn", location: "Localisation" },
     location: "Ariana, Tunisie — mobile",
-    form: {
-      name: "Votre nom",
-      company: "Entreprise (facultatif)",
-      message: "Votre message",
-      submit: "Écrire l'e-mail",
-      note: "Le bouton ouvre votre messagerie avec le message prérempli.",
-      subject: "Prise de contact via votre portfolio",
-      required: "Indiquez votre nom et un message.",
-    },
   },
   footer: "Contenu issu du CV de Chaima Matoussi.",
 };
@@ -575,18 +566,9 @@ const en: Dict = {
   },
   contact: {
     title: "Let's work together",
-    intro: "Hiring for a cloud, DevOps or security role? Write to me, or download my CV.",
+    intro: "Hiring for a cloud, DevOps or security role? Reach me by email or phone, or download my CV.",
     labels: { email: "Email", phone: "Phone", linkedin: "LinkedIn", location: "Location" },
     location: "Ariana, Tunisia — open to relocation",
-    form: {
-      name: "Your name",
-      company: "Company (optional)",
-      message: "Your message",
-      submit: "Write the email",
-      note: "The button opens your mail app with the message filled in.",
-      subject: "Getting in touch via your portfolio",
-      required: "Add your name and a message.",
-    },
   },
   footer: "Content taken from Chaima Matoussi's CV.",
 };
